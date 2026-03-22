@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToDo List</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="todo-app" aria-labelledby="app-title">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Нативный HTML, CSS, JavaScript</p>
+          <h1 id="app-title">Список задач</h1>
+          <p class="subtitle">Добавляйте, редактируйте и отмечайте ежедневные задачи. Двойной клик по задаче включает режим редактирования.</p>
+        </div>
+      </header>
+
+      <form class="todo-form" id="todo-form" autocomplete="off">
+        <label class="visually-hidden" for="todo-input">Новая задача</label>
+        <input
+          id="todo-input"
+          class="todo-input"
+          type="text"
+          name="task"
+          placeholder="Например: Подготовить отчет"
+          maxlength="200"
+          aria-label="Введите новую задачу"
+        />
+        <button id="add-button" class="primary-button" type="submit">Добавить</button>
+      </form>
+
+      <section class="toolbar" aria-label="Управление списком задач">
+        <div class="filters" role="group" aria-label="Фильтры задач">
+          <button class="filter-button is-active" type="button" data-filter="all">Все</button>
+          <button class="filter-button" type="button" data-filter="active">Активные</button>
+          <button class="filter-button" type="button" data-filter="completed">Выполненные</button>
+        </div>
+        <button id="clear-completed" class="secondary-button" type="button">Очистить выполненные</button>
+      </section>
+
+      <section class="list-panel">
+        <div class="list-summary">
+          <span id="items-left">0 активных</span>
+          <span id="tasks-total">Всего задач: 0</span>
+        </div>
+
+        <ul id="todo-list" class="todo-list" aria-live="polite" aria-label="Список задач"></ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
